@@ -1,55 +1,65 @@
-# ai-negotiation-platform
-An autonomous multi-agent negotiation and settlement platform with private mandates, database-enforced guardrails, and auditable decision-making.
+# AI Negotiation Platform
 
-## Project Overview
+An autonomous multi-agent negotiation and settlement platform designed for B2B scenarios, with private mandates, database-enforced constraints, and auditable decisions.
 
-The AI Negotiation Platform is an autonomous multi-agent system designed to facilitate secure B2B negotiations between independent Buyer and Seller AI agents.
+## Project overview
 
-The platform uses three specialized agents:
+The platform design brings together three specialized agents:
 
-- **Buyer Agent:** Negotiates on behalf of the buyer while respecting its private budget and purchasing constraints.
-- **Seller Agent:** Negotiates on behalf of the seller while following its private minimum price and selling conditions.
-- **Neutral Arbiter:** Helps resolve negotiation deadlocks through structured arbitration and human escalation when necessary.
+- **Buyer Agent:** negotiates within the buyer's private budget and purchasing constraints.
+- **Seller Agent:** negotiates within the seller's private minimum price and selling conditions.
+- **Neutral Arbiter:** helps resolve negotiation deadlocks through structured arbitration and possible human escalation.
 
-### The Core Problem
+The central design principle is that an LLM should propose actions, not authorize binding business decisions. PostgreSQL is intended to enforce mandates, validate actions, and control settlement transitions.
 
-AI agents can generate proposals that violate business rules, reveal sensitive information, or attempt unauthorized actions.
+## Key capabilities documented
 
-Traditional prompt-based restrictions alone are not sufficient to enforce critical business constraints.
-
-### The Solution
-
-This platform places PostgreSQL at the center of decision enforcement.
-
-- Private negotiation mandates are stored in the database.
-- Every proposed action is validated against business constraints.
-- Settlement decisions are transactionally enforced by PostgreSQL.
-- n8n orchestrates the workflows.
-- Groq provides the runtime LLM.
-
-The result is a controlled negotiation system where AI agents can negotiate autonomously, but cannot independently override binding business rules.
-
-### Key Features
-
-- Independent Buyer and Seller AI agents
-- Private negotiation mandates
-- Database-enforced business constraints
-- Transaction-safe settlement
+- Independent Buyer and Seller negotiation agents
+- Session-specific private negotiation mandates
+- Database-level mandate validation
+- Transaction-safe settlement design
 - Neutral arbitration and human escalation
 - Idempotency and duplicate-action protection
 - Auditable negotiation decisions
 
-### Technology Stack
+## Architecture and technology
 
-- **AI Orchestration:** n8n
-- **Runtime LLM:** Groq (`openai/gpt-oss-120b`)
-- **Database:** Supabase PostgreSQL 17
-- **Backend Enforcement:** PostgreSQL Functions
+The documented architecture uses:
 
+- **Orchestration:** n8n
+- **Runtime LLM in the historical test environment:** Groq `openai/gpt-oss-120b`
+- **Database in the historical test environment:** Supabase PostgreSQL 17
+- **Enforcement design:** PostgreSQL functions and transaction controls
 
+See the [Architecture Specification](AI_Negotiation_Platform_Architecture.md) and [Architecture Diagram](AI_Negotiation_Platform_Architecture.jpg).
 
-## Demo Video
+## Historical validation evidence
 
-[▶ Watch the Full Project Demo on YouTube](https://youtu.be/CJDLmhsynDA)
+The benchmark summary records historical user-executed results:
 
-This 4.5-minute demo walks through the multi-agent negotiation workflow, database-enforced guardrails, security controls, and settlement process.
+- 121 deterministic checks passed, 0 failed
+- 15 of 15 documented benchmark scenarios passed
+- 0 mandate violations in the reported benchmark results
+- A separate concurrency test recorded 10 passes and 0 failures
+
+These are historical results, not tests executed by this repository upgrade. Their scope and limitations are documented in the [Benchmark Summary](AI_Negotiation_Platform_Benchmark_Summary.md) and [Demo Data Notes](AI_Negotiation_Platform_Demo_Data.md).
+
+## Repository scope and limitations
+
+This repository is a documentation and presentation record of the project. It does **not** currently include the executable implementation artifacts needed to reproduce or deploy the complete system, such as:
+
+- SQL migrations, database functions, or schema files
+- n8n workflow JSON exports
+- Executable benchmark runner scripts or the original SQL test files
+
+Consequently, the historical benchmark results cannot be independently rerun from this repository alone. The documented results do not establish production readiness or guarantee every live LLM negotiation outcome. See the benchmark summary for known limitations.
+
+## Project demo
+
+Project demo on YouTube: https://youtu.be/CJDLmhsynDA
+
+The approximately 4.5-minute demonstration presents the multi-agent negotiation workflow, database-enforced guardrails, and settlement process.
+
+## Presentation
+
+[View the project carousel (PDF)](Khalid_Negotiation_Platform_Carousel.pdf)

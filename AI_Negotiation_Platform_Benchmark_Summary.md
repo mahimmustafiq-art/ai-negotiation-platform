@@ -1,4 +1,3 @@
-AI_Negotiation_Platform_Benchmark_Summary.md
 # Benchmark Summary
 
 ## Overview
