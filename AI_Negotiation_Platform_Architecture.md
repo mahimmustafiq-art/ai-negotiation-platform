@@ -1,6 +1,8 @@
 # ARCHITECTURE — Autonomous Multi-Party Negotiation & Settlement Platform
 
-Status: DESIGNED (Chat 1). Nothing here has been executed or verified. Diagram: `docs/architecture.png` (and `.jpg`). STATUS UPDATE: implemented and tested, see PROJECT_HANDOFF.md and docs/BENCHMARK_REPORT.md.
+Status: Architecture and design specification. This document describes the intended system design; it is not an implementation record. Historical implementation and test evidence is summarized separately in `AI_Negotiation_Platform_Benchmark_Summary.md` and `AI_Negotiation_Platform_Demo_Data.md`. This repository does not contain the executable SQL, n8n workflow exports, database schema, or benchmark runner artifacts needed to reproduce or deploy the complete system. Architecture diagram: `AI_Negotiation_Platform_Architecture.jpg`.
+
+The validation-reference column below describes the intended test coverage for each invariant. It does not by itself indicate that each listed test was run; consult the separate benchmark summary for the historical results and their scope. The historical test environment used Groq `openai/gpt-oss-120b`; decision D11 below records that model selection was deferred in the original design specification.
 
 ## 1. Key decisions and trade-offs
 
